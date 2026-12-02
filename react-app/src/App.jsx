@@ -289,12 +289,6 @@ function App() {
 
             <div className="customer-support">
               <i className="fa-solid fa-headset"></i>
-      <header>
-        <div className="container-hero">
-          <div className="container hero">
-
-            <div className="customer-support">
-              <i className="fa-solid fa-headset"></i>
 
               <div className="content-customer-support">
                 <span className="text">Soporte al cliente</span>
