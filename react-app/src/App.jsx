@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from 'react'
 import './App.css'
+import Navidad from './Navidad'
 
 function App() {
   const [modoOscuro, setModoOscuro] = useState(false)
@@ -280,6 +281,8 @@ function App() {
 
   return (
     <>
+      <Navidad /> 
+
       <header>
         <div className="container-hero">
           <div className="container hero">

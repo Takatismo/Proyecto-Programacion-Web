@@ -1,0 +1,104 @@
+/* --- OVERLAY (Fondo oscuro) --- */
+.navidad-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75); /* Fondo oscuro semitransparente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  
+  /* Animación de entrada del fondo */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.navidad-overlay.mostrar {
+  opacity: 1;
+}
+
+.navidad-overlay.ocultar {
+  opacity: 0;
+  transition: opacity 0.6s ease; /* Animación de salida suave */
+}
+
+/* --- TARJETA (El modal blanco) --- */
+.navidad-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+  border: 4px solid #c0392b; /* Rojo Navidad */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+  
+  /* Animación de entrada: Empieza pequeño y abajo */
+  transform: scale(0.7) translateY(50px);
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto Rebote */
+}
+
+.navidad-overlay.mostrar .navidad-card {
+  transform: scale(1) translateY(0); /* Tamaño normal al mostrarse */
+}
+
+/* Animación de salida para la tarjeta */
+.navidad-overlay.ocultar .navidad-card {
+  transform: scale(0.8) translateY(-30px);
+  transition: transform 0.5s ease-in;
+}
+
+/* --- CONTENIDO --- */
+.icono-navidad {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  animation: flotar 3s ease-in-out infinite; /* Animación de flotado */
+}
+
+.navidad-card h2 {
+  color: #c0392b;
+  font-family: 'Georgia', serif;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.navidad-card p {
+  color: #444;
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+/* --- BOTÓN --- */
+.btn-navidad {
+  background: linear-gradient(135deg, #f1c40f, #e67e22); /* Dorado */
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-navidad:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(230, 126, 34, 0.6);
+}
+
+/* --- KEYFRAMES (Animaciones) --- */
+@keyframes flotar {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
